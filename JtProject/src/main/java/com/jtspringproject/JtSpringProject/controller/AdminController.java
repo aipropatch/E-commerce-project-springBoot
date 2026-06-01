@@ -190,7 +190,7 @@ public class AdminController {
 		{
 			Class.forName("com.mysql.jdbc.Driver");
 			Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecommjava","root","");
-			PreparedStatement stmt = con.prepareStatement("select * from users where username = ?"+";");
+PreparedStatement stmt = con.prepareStatement("select * from users where username = ?");
 			
 			String username = SecurityContextHolder.getContext().getAuthentication().getName();
 			stmt.setString(1, username);
