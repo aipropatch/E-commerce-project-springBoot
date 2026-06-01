@@ -10,8 +10,11 @@ import java.util.List;
 
 @Service
 public class cartService {
-    @Autowired
-    private cartDao cartDao;
+    private final cartDao cartDao;
+
+    public cartService(cartDao cartDao) {
+        this.cartDao = cartDao;
+    }
 
     public Cart addCart(Cart cart) {
         return cartDao.addCart(cart);
