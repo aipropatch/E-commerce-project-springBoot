@@ -12,7 +12,10 @@ import net.bytebuddy.dynamic.DynamicType.Builder.InnerTypeDefinition;
 
 @Service
 public class categoryService {
-	@Autowired
+	public categoryService(categoryDao categoryDao) {
+		this.categoryDao = categoryDao;
+	}
+	
 	private categoryDao categoryDao;
 	
 	public Category addCategory(String name) {
