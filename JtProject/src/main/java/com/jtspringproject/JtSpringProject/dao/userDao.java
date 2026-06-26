@@ -17,11 +17,11 @@ import com.jtspringproject.JtSpringProject.models.User;
 
 @Repository
 public class userDao {
-	@Autowired
-    private SessionFactory sessionFactory;
-	
-	public void setSessionFactory(SessionFactory sf) {
-        this.sessionFactory = sf;
+    private final SessionFactory sessionFactory;
+
+    @Autowired
+    public userDao(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
     }
    @Transactional
     public List<User> getAllUser() {
